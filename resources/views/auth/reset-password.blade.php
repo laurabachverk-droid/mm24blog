@@ -1,39 +1,10 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
-
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@extends('partials.layout')
+@section('content')
+<div class="mx-auto max-w-lg p-6"><div class="card bg-base-200 shadow-xl"><div class="card-body"><h1 class="card-title text-2xl">Reset password</h1>
+<form method="POST" action="{{ route('password.store') }}" class="space-y-4">@csrf
+<input type="hidden" name="token" value="{{ $request->route('token') }}">
+<label class="form-control"><span class="label-text mb-1">Email</span><input name="email" type="email" value="{{ old('email', $request->email) }}" class="input input-bordered" required autofocus autocomplete="username"></label>@error('email') <p class="text-error text-sm">{{ $message }}</p> @enderror
+<label class="form-control"><span class="label-text mb-1">New password</span><input name="password" type="password" class="input input-bordered" required autocomplete="new-password"></label>@error('password') <p class="text-error text-sm">{{ $message }}</p> @enderror
+<label class="form-control"><span class="label-text mb-1">Confirm password</span><input name="password_confirmation" type="password" class="input input-bordered" required autocomplete="new-password"></label>
+<button class="btn btn-primary w-full">Reset Password</button></form></div></div></div>
+@endsection
