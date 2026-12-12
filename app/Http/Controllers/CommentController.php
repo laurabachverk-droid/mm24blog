@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Http\\Requests\\StoreCommentRequest;
-use App\\Models\\Comment;
-use App\\Models\\Post;
-use Illuminate\\Support\\Facades\\Auth;
+use App\Http\Requests\StoreCommentRequest;
+use App\Models\Comment;
+use App\Models\Post;
+use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
