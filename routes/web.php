@@ -1,11 +1,11 @@
 <?php
 
-use App\\Http\\Controllers\\CommentController;
-use App\\Http\\Controllers\\PostController;
-use App\\Http\\Controllers\\ProfileController;
-use App\\Http\\Controllers\\PublicController;
-use App\\Http\\Controllers\\TagController;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicController;
+use App\Http\Controllers\TagController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/buttons', [PublicController::class, 'buttons'])->name('buttons');
